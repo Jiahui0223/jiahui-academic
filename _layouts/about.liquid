@@ -42,10 +42,8 @@ layout: default
 
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
-      {% include news.liquid limit=true %}
+      <h2 class="section-title">News</h2>
+      {% include news.liquid limit=page.announcements.limit %}
     {% endif %}
 
     <!-- Latest posts -->
@@ -56,12 +54,17 @@ layout: default
       {% include latest_posts.liquid %}
     {% endif %}
 
-    <!-- Selected papers -->
+    <!-- Selected papers: hidden while no bib entry has selected={true} -->
     {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
+      {% capture selected_papers %}{% include selected_papers.liquid %}{% endcapture %}
+      {% if selected_papers contains '<li' %}
+        <div class="section-header">
+          <h2 class="section-title">Selected Publications</h2>
+          <a class="section-link" href="{{ '/publications/' | relative_url }}">All publications →</a>
+        </div>
+        {% comment %} Teasers are plain images here; they stay zoomable on the Publications page. {% endcomment %}
+        {{ selected_papers | remove: 'data-zoomable' }}
+      {% endif %}
     {% endif %}
 
     <!-- Social -->

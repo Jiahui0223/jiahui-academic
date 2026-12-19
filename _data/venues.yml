@@ -1,9 +1,47 @@
-"AJP":
-  url: https://aapt.scitation.org/journal/ajp
-  color: "#00369f"
+# Venue badge colors. To add a venue, copy a block and pick an unused dark color
+# (the text is white). The key must match `abbr` in _bibliography/papers.bib.
+# One color per venue; a workshop ("-W") uses the color of its conference.
+# An optional `url:` makes the badge a link. Venues not listed here get the site's blue.
 
-"PhysRev":
-  url: https://journals.aps.org/
+"arXiv":
+  color: "#b31b1b"
 
-"Vision":
-  color: "#009f36"
+"IROS":
+  color: "#6b46c1"
+"IROS-W":
+  color: "#6b46c1"
+
+"ICRA":
+  color: "#c2410c"
+"ICRA-W":
+  color: "#c2410c"
+
+"CVPR":
+  color: "#1d4ed8"
+"CVPR-W":
+  color: "#1d4ed8"
+
+"ICCV":
+  color: "#0e7490"
+"ICCV-W":
+  color: "#0e7490"
+
+"ECCV":
+  color: "#be185d"
+"ECCV-W":
+  color: "#be185d"
+
+"NeurIPS":
+  color: "#86198f"
+
+"ICLR":
+  color: "#854d0e"
+
+"CoRL":
+  color: "#1e293b"
+
+"RSS":
+  color: "#57534e"
+
+"RA-L":
+  color: "#475569"

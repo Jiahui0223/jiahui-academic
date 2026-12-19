@@ -1,4 +1,82 @@
 ---
 ---
 
-@string{aps = {American Physical Society,}}
+@comment{
+  HOW TO ADD A PAPER
+  1. Upload the teaser image to assets/img/publication_preview/ (any shape).
+  2. Copy the template below to the top of the PAPERS list, put an at-sign in
+     front of "inproceedings", and fill it in.
+  3. Commit. The home page and the Publications page update by themselves.
+
+  Papers are grouped by year; within a year they appear in the order of this file.
+  Preprint: use "article" with  journal = {arXiv preprint arXiv:2601.00000}
+  instead of booktitle.
+
+  inproceedings{zhang2026shortname,
+    title       = {Paper Title},
+    author      = {Zhang, Jiahui and Doe, Jane},
+    booktitle   = {Conference Name},
+    year        = {2026},
+    abbr        = {IROS},
+    preview     = {example.jpg},
+    selected    = {true},
+    bibtex_show = {true},
+
+    arxiv       = {2601.00000},
+    pdf         = {https://...},
+    code        = {https://...},
+    website     = {https://...},
+    note        = {Oral presentation},
+    award_name  = {Best Paper Award},
+    award       = {Text shown when the award button is clicked.}
+  }
+
+  Everything after the blank line is optional: delete what you do not need.
+  abbr      venue badge; colors are in _data/venues.yml
+  selected  {true} also shows the paper on the home page
+}
+
+@comment{ ==================== PAPERS (newest first) ==================== }
+
+@article{zhang2026seen2map,
+  title       = {Seen2Map: Generative 3D Scene Priors for Active Mapping},
+  author      = {Zhang, Jiahui and Qiao, Feng and Rafique, M. Usman and Zhang, Yu},
+  journal     = {arXiv preprint arXiv:2612.12324},
+  year        = {2026},
+  abbr        = {arXiv},
+  selected    = {true},
+  preview     = {seen2map.jpg},
+  arxiv       = {2612.12324},
+  pdf         = {https://arxiv.org/pdf/2612.12324},
+  website     = {https://seen2map.github.io/},
+  bibtex_show = {true}
+}
+
+@inproceedings{zhang2026rethinking,
+  title       = {Rethinking Learned Occupancy in Autonomous Active Mapping with Observation-Gated Filtering},
+  author      = {Zhang, Jiahui and Han, Bonian and Liang, Gongbo and Zhang, Yu},
+  booktitle   = {IROS 2026 Space Robotics Workshop},
+  year        = {2026},
+  note        = {Oral presentation},
+  abbr        = {IROS-W},
+  selected    = {true},
+  preview     = {rethinking-occupancy.jpg},
+  arxiv       = {2609.09069},
+  pdf         = {https://arxiv.org/pdf/2609.09069},
+  award       = {Runner-Up Paper Award at the [Space Robotics Workshop, IROS 2026](https://space-robots.org/events/iros2026/).},
+  award_name  = {Runner-Up Paper Award},
+  bibtex_show = {true}
+}
+
+@inproceedings{zhang2026diagnosing,
+  title       = {Diagnosing and Dynamically Filtering Occupancy World Models for Active Mapping},
+  author      = {Zhang, Jiahui and Liang, Gongbo and Zhang, Yu},
+  booktitle   = {IROS 2026 Workshop on WORLDS: World Models and Spatial Intelligence for Physical AI},
+  year        = {2026},
+  abbr        = {IROS-W},
+  selected    = {true},
+  preview     = {diagnosing-occupancy.jpg},
+  arxiv       = {2609.06820},
+  pdf         = {https://arxiv.org/pdf/2609.06820},
+  bibtex_show = {true}
+}

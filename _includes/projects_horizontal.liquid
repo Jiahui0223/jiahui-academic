@@ -1,22 +1,45 @@
-<div class="col mb-4">
-  <article class="project-card">
-    {% if project.img %}
-      <a href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}" class="project-card-img-link">
-        {% include figure.liquid loading="eager" path=project.img alt="project thumbnail" class="project-card-img" %}
-      </a>
+{% comment %}
+  One project card: text on the left, image on the right (image on top on phones).
+  Optional front matter: status, period, links (name: url pairs), tags, img, redirect.
+{% endcomment %}
+{% if project.redirect %}
+  {% assign project_href = project.redirect %}
+{% else %}
+  {% assign project_href = project.url | relative_url %}
+{% endif %}
+<article class="project-card{% unless project.img %} project-card-no-img{% endunless %}">
+  <div class="project-card-body">
+    <h3 class="project-card-title">
+      <a href="{{ project_href }}">{{ project.title }}</a>
+      {% if project.status %}<span class="project-status">{{ project.status }}</span>{% endif %}
+    </h3>
+    {% if project.period %}
+      <p class="project-period">{{ project.period }}</p>
     {% endif %}
-    <div class="project-card-body">
-      <h3 class="project-card-title">
-        <a href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}">{{ project.title }}</a>
-      </h3>
-      <p class="project-card-text">{{ project.description }}</p>
-      {% if project.tags %}
-        <div class="project-tags">
-          {% for tag in project.tags %}
-            <span class="project-tag">{{ tag }}</span>
-          {% endfor %}
-        </div>
-      {% endif %}
-    </div>
-  </article>
-</div>
+    <p class="project-card-text">{{ project.description }}</p>
+    {% if project.links %}
+      <p class="project-links">
+        {% for link in project.links %}
+          {% if link[1] contains '://' %}
+            {% assign link_url = link[1] %}
+          {% else %}
+            {% assign link_url = link[1] | relative_url %}
+          {% endif %}
+          <a href="{{ link_url }}">{{ link[0] | capitalize }}</a>
+        {% endfor %}
+      </p>
+    {% endif %}
+    {% if project.tags %}
+      <div class="project-tags">
+        {% for tag in project.tags %}
+          <span class="project-tag">{{ tag }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+  {% if project.img %}
+    <a href="{{ project_href }}" class="project-card-img-link" tabindex="-1" aria-hidden="true">
+      {% include figure.liquid loading="lazy" path=project.img sizes="(min-width: 576px) 240px, 95vw" alt=project.title class="project-card-img" %}
+    </a>
+  {% endif %}
+</article>

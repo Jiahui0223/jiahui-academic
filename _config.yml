@@ -10,9 +10,6 @@ contact_note: >
   See the links above for CV, Google Scholar, and GitHub.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   Personal academic site of Jiahui Zhang.
-footer_text: >
-  © Jiahui Zhang. Built with <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> using the <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
-  Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 keywords: jiahui zhang, computer vision, 3D perception, UVA, point cloud, transformer
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: icon-jiahui.png # filename of favicon in /assets/img/
@@ -21,7 +18,7 @@ url: https://academic.jiahui9923.com # the base hostname & protocol for your sit
 baseurl: # the subpath of your site, e.g. /blog/. Leave blank for root
 last_updated: false # set to true if you want to display last updated in the footer
 impressum_path: # set to path to include impressum link in the footer, use the same path as permalink in a page, helps to conform with EU GDPR
-back_to_top: true # set to false to disable the back to top button
+back_to_top: false # set to true to show a back to top button
 
 # -----------------------------------------------------------------------------
 # Theme
@@ -384,7 +381,7 @@ filtered_bibtex_keywords:
   ]
 
 # Maximum number of authors to be shown for each publication (more authors are visible on click)
-max_author_limit: 3 # leave blank to always show all authors
+max_author_limit: 10 # leave blank to always show all authors
 more_authors_animation_delay: 10 # more authors are revealed on click using animation; smaller delay means faster animation
 
 # Enables publication thumbnails. If disabled, none of the publications will display thumbnails, even if specified in the bib entry.

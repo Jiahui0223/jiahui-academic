@@ -1,0 +1,4 @@
+{% comment %} Local override of al-folio footer.liquid: copyright line only. {% endcomment %}
+<footer class="{% if site.footer_fixed %}fixed-bottom{% else %}sticky-bottom mt-5{% endif %}" role="contentinfo">
+  <div class="container{% if site.footer_fixed %} mt-0{% endif %}">&copy; {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.last_name }}</div>
+</footer>

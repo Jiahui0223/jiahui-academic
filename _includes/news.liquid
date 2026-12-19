@@ -1,0 +1,31 @@
+{% comment %}
+  Local override of al-folio news.liquid: newest first, as a simple list.
+  With include.limit set (a number), older items go into a "Show all news" toggle.
+{% endcomment %}
+{% assign news = site.news | sort: 'date' | reverse %}
+{% assign news_size = news | size %}
+{% assign news_limit = include.limit | default: news_size %}
+<div class="news">
+  {% if news_size > 0 %}
+    <ul class="news-list">
+      {% for item in news limit: news_limit %}
+        {% include news_item.liquid item=item %}
+      {% endfor %}
+    </ul>
+    {% if news_size > news_limit %}
+      <details class="news-more">
+        <summary>
+          <span class="news-more-show">Show all news ({{ news_size }})</span>
+          <span class="news-more-hide">Show fewer</span>
+        </summary>
+        <ul class="news-list">
+          {% for item in news offset: news_limit %}
+            {% include news_item.liquid item=item %}
+          {% endfor %}
+        </ul>
+      </details>
+    {% endif %}
+  {% else %}
+    <p>No news so far...</p>
+  {% endif %}
+</div>
