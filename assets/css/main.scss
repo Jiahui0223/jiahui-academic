@@ -546,6 +546,12 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* home page: text and links only, teasers stay on the Publications page */
+  .selected-papers .abbr figure,
+  .selected-papers .abbr img.preview {
+    display: none !important;
+  }
+
   /* image on top, full width, text below */
   .publications ol.bibliography > li > .row {
     flex-direction: column;
@@ -586,8 +592,9 @@ body {
     padding: 16px;
   }
 
+  /* project cards: text and links only */
   .project-card-img-link {
-    order: -1;
+    display: none;
   }
 
   .project-links a {
